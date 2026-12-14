@@ -1,0 +1,75 @@
+# Fixed levels. Every block starts with the word "level".
+#
+#   rank N           rank of all enemies on this level (default 1)
+#   interval N       turns between spawns of every factory (default 4)
+#   status X Y Name  a status on a cell: Slowdown, Burning, Shield, Overload
+#                    (at most two per cell)
+#   map ... end      the field:  .  floor   #  wall   ~  slow cell
+#                                P  player start (exactly one)
+#                                E  enemy   F  factory (its top-left cell)
+#
+# Spaces inside the map are ignored.
+
+level
+rank 1
+interval 6
+map
+P . . . . . . . . . . .
+. . . . . . . . . . . .
+. . # # . . . ~ ~ . . .
+. . # . . . . . . . . .
+. . . . . . . . . . E .
+. . . . . F . . . . . .
+. . . ~ . . . . # . . .
+. . . ~ . . . . # . . .
+. . . . . . . . . . . .
+. E . . . . . . . . . .
+. . . . . . . . . . . .
+. . . . . . . . . . . .
+end
+
+level
+rank 2
+interval 5
+status 2 4 Burning
+status 2 4 Slowdown
+status 6 6 Shield
+status 9 2 Overload
+status 4 9 Burning
+map
+P...........
+..##....~~..
+..#.........
+.......#....
+....E...#...
+.~~.....#..E
+....F.......
+............
+...#........
+...#....E...
+............
+............
+end
+
+level
+rank 3
+interval 4
+status 3 3 Overload
+status 6 5 Burning
+status 6 5 Burning
+status 10 8 Slowdown
+status 12 2 Shield
+map
+P.............
+.#..........#.
+.#...~~.......
+.#.....E......
+.......##.....
+..F....##..E..
+...........~..
+.~.....E......
+.~..........#.
+......#.......
+...E..#.......
+..............
+end
