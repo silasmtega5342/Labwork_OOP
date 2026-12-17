@@ -8,3 +8,4 @@ public:
 
     virtual std::optional<char> readKey() = 0;
 };
+//just to read
